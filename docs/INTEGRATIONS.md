@@ -79,6 +79,47 @@ Rules for stored lessons:
 
 **Fallback:** local SQLite/FTS5 with source-linked, verified lessons.
 
+## NoDory
+
+[NoDory](https://github.com/calfus-hackathon-ep26-h2/Mobius-Private) is a self-improving layer for AI agents. It runs a versioned agent against a fixed task set, scores the results, uses [GEPA](https://github.com/gepa-ai/gepa) to propose better instructions or skills, replays the same tasks against each candidate and validates the winner on held-out tasks. Every change is stored with its evidence, and nothing is promoted without human approval and a rollback path.
+
+Litmus already keeps versioned planning prompts and Markdown skills, and it already requires a review at every stage. NoDory can improve those prompts and skills offline without changing the workflow.
+
+```mermaid
+flowchart LR
+    A["Litmus prompt or skill vN"] --> B["Replay fixed task set"] --> C["Score with Litmus checks"] --> D["GEPA proposes vN+1"] --> E["Validate on held-out tasks"] --> F["Human review"] --> G["Publish vN+1 or keep vN"]
+```
+
+### What Litmus provides
+
+| Input | Source in Litmus |
+|---|---|
+| Versioned components | Planning prompts and domain or modelling skills from the public skill library |
+| Task set | 20–50 synthetic or public cases (Data Card, objective, expected plan), split into train and held-out |
+| Evaluator | Existing deterministic checks: operator plan validity, temporal and leakage rules, receipt status. An LLM judge is optional |
+| Traces | Sanitized run summaries and stage outcomes only |
+
+### What NoDory returns
+
+- a candidate component version and its diff
+- scores for each task against the current version, on train and held-out tasks
+- the stored evidence for the change: the failures it targets, the predicted fixes and the observed results
+
+Rules:
+
+- NoDory runs offline against the Agent Service, never inside a live run.
+- Inputs pass through the outbound policy gate like any other external call. Raw values, the alias vault and the private run ledger are never sent.
+- A candidate is published to the skill library only after a Litmus reviewer approves it. The previous version stays available for rollback.
+- Held-out tasks are never shown to the optimizer.
+
+**Prerequisites:**
+
+- a frozen task set and the evaluation rubric
+- a callable entry point for the planning step that takes a component version
+- Bedrock model access for the proposer and judge, inside the same quotas
+
+**Fallback:** keep the manually written prompts and skills.
+
 ## Web research
 
 Domain research uses an approved Tavily API or an internal web-search tool through the outbound policy gate. Results are cached, and a manually written skill file serves as the fallback.

@@ -10,7 +10,7 @@
 | Analyze and ML | EDA, baseline plus two approaches, dynamic features, leakage checks, one follow-up, report | Transfer task, deeper feature engineering and tuning, more models |
 | Governance and review | Isolation, Privacy Shield, payload audit, two autonomy modes, stage versions, reviews, canary tests | Fully autonomous mode, formal differential privacy |
 | Execution | Sequential LangGraph worker, typed job contract, retries, checkpoints | Parallel `Send`, bounded compute pool |
-| Integrations | Aetherion Monitor and Knowledge, Memsy learnings, domain research or cache | Notifications, more connectors, MCP adapter |
+| Integrations | Aetherion Monitor and Knowledge, Memsy learnings, domain research or cache | Notifications, more connectors, MCP adapter, NoDory prompt and skill optimization |
 
 ### Out of scope for V1
 
