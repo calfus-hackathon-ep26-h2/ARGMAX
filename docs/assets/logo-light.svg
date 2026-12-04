@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140" viewBox="100 92 1260 420" role="img" aria-label="Litmus">
+  <rect x="120" y="384" width="66" height="100" rx="10" fill="#d63f26"/>
+  <rect x="198" y="316" width="66" height="168" rx="10" fill="#b8445c"/>
+  <rect x="276" y="248" width="66" height="236" rx="10" fill="#8a4c9e"/>
+  <rect x="354" y="180" width="66" height="304" rx="10" fill="#5b55c4"/>
+  <rect x="432" y="112" width="66" height="372" rx="10" fill="#2a5bd7"/>
+  <text x="584" y="396" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="268" font-weight="900" letter-spacing="-8" fill="#18181d">litmus</text>
+</svg>
